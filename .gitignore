@@ -1,0 +1,16 @@
+# Windows system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Node modules (just in case)
+node_modules/
+
+# Local configuration
+.env
+.DS_Store

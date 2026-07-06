@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptCraft AI - Advanced Prompt Engineering Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#c084fc"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-text">PromptCraft <span class="gradient-text">AI</span></span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="improve">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg>
+          <span>Improve Prompt</span>
+        </button>
+        <button class="nav-item" data-tab="explain">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+          <span>Explain Prompt</span>
+        </button>
+        <button class="nav-item" data-tab="convert">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg>
+          <span>Convert Platform</span>
+        </button>
+        <button class="nav-item" data-tab="templates">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" stroke-width="2"/><path d="M3 9h18M9 21V9"/></svg>
+          <span>Prompt Templates</span>
+        </button>
+        <button class="nav-item" data-tab="playground">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 8 5 5-5 5M5 5v14h14"/></svg>
+          <span>Playground</span>
+        </button>
+        <button class="nav-item" data-tab="history">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>
+          <span>History & Favorites</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item settings-trigger" id="settingsBtn">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>API Configuration</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Top header bar -->
+      <header class="workspace-header">
+        <div class="header-left">
+          <h1 id="currentTabTitle">Improve Prompt</h1>
+          <p id="currentTabDesc">Transform raw ideas and drafts into structured, high-performing prompts.</p>
+        </div>
+        <div class="header-right">
+          <div class="api-status" id="apiStatusBadge">
+            <span class="status-indicator error"></span>
+            <span class="status-text">API Key Missing</span>
+          </div>
+          <button class="btn btn-secondary btn-sm settings-trigger">
+            Configure Key
+          </button>
+        </div>
+      </header>
+
+      <!-- Workbench Area -->
+      <div class="workbench-grid">
+        <!-- Left Panel: Input & Settings -->
+        <section class="panel editor-panel">
+          <div class="panel-header">
+            <div class="panel-title-wrapper">
+              <span class="badge">Input</span>
+              <h3>Prompt Canvas</h3>
+            </div>
+            <span class="char-counter"><span id="charCount">0</span> chars</span>
+          </div>
+
+          <div class="panel-content">
+            <!-- Main Input Area -->
+            <div class="textarea-container">
+              <textarea id="promptInput" placeholder="Enter your prompt draft here. Use placeholders like [topic] or {{variable}} for dynamic user inputs..."></textarea>
+              <div class="input-actions-overlay">
+                <button class="btn-icon" id="clearInputBtn" title="Clear Canvas">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Contextual Controls depending on Active Tab -->
+            <!-- Tab Controls: Improve -->
+            <div class="control-group" id="controls-improve">
+              <div class="parameters-grid">
+                <div class="parameter-item">
+                  <label for="improveTargetModel">Optimize For</label>
+                  <select id="improveTargetModel" class="form-select">
+                    <option value="general">General LLMs</option>
+                    <option value="gpt-4">ChatGPT / GPT-4</option>
+                    <option value="gemini">Gemini Models</option>
+                    <option value="claude">Claude Models</option>
+                  </select>
+                </div>
+                <div class="parameter-item">
+                  <label for="improveTone">Tone Style</label>
+                  <select id="improveTone" class="form-select">
+                    <option value="professional">Professional & Direct</option>
+                    <option value="creative">Creative & Expansive</option>
+                    <option value="analytical">Strictly Analytical</option>
+                    <option value="conversational">Conversational / Friendly</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="parameter-item slider-item">
+                <div class="slider-header">
+                  <label for="temperatureSlider">Creativity / Temperature</label>
+                  <span id="tempValue">0.7</span>
+                </div>
+                <input type="range" id="temperatureSlider" min="0" max="1.5" step="0.1" value="0.7" class="form-range">
+              </div>
+            </div>
+
+            <!-- Tab Controls: Explain -->
+            <div class="control-group hidden" id="controls-explain">
+              <p class="control-info-text">Explain Prompt analyzes the linguistic structure, highlights formatting strengths, reveals potential prompt injections or security vulnerabilities, and evaluates clarity.</p>
+            </div>
+
+            <!-- Tab Controls: Convert -->
+            <div class="control-group hidden" id="controls-convert">
+              <div class="parameters-grid">
+                <div class="parameter-item">
+                  <label for="sourcePlatform">From Platform</label>
+                  <select id="sourcePlatform" class="form-select">
+                    <option value="generic">Generic Idea</option>
+                    <option value="chatgpt">ChatGPT (GPT-4)</option>
+                    <option value="gemini">Gemini</option>
+                    <option value="claude">Claude</option>
+                    <option value="midjourney">Midjourney</option>
+                  </select>
+                </div>
+                <div class="parameter-item">
+                  <label for="targetPlatform">To Platform</label>
+                  <select id="targetPlatform" class="form-select">
+                    <option value="chatgpt">ChatGPT (Markdown + System)</option>
+                    <option value="gemini" selected>Gemini (Structured Instruction)</option>
+                    <option value="claude">Claude (XML Tag-based Structure)</option>
+                    <option value="midjourney">Midjourney (V6 Stylized Prompt)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Controls: Templates -->
+            <div class="control-group hidden" id="controls-templates">
+              <label>Select Predefined Template Base</label>
+              <div class="template-categories">
+                <button class="btn-category active" data-category="all">All</button>
+                <button class="btn-category" data-category="coding">Coding</button>
+                <button class="btn-category" data-category="writing">Writing</button>
+                <button class="btn-category" data-category="marketing">Marketing</button>
+                <button class="btn-category" data-category="analysis">Data</button>
+              </div>
+              <div class="templates-list-grid" id="templatesGrid">
+                <!-- Injected via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Tab Controls: Playground -->
+            <div class="control-group hidden" id="controls-playground">
+              <div class="parameter-item">
+                <label>Playground Mode</label>
+                <p class="control-info-text">Run the finalized prompt below with your arguments to test response quality.</p>
+              </div>
+            </div>
+
+            <!-- Quick Modifiers (Except in Templates/History mode) -->
+            <div class="modifiers-section" id="modifiersSection">
+              <label>Quick Modifiers</label>
+              <div class="modifiers-flex">
+                <button class="btn-modifier" data-mod="json">
+                  <span>📄 Force JSON Output</span>
+                </button>
+                <button class="btn-modifier" data-mod="steps">
+                  <span>🔢 Step-by-Step Logic</span>
+                </button>
+                <button class="btn-modifier" data-mod="shorten">
+                  <span>✂️ Make Concise</span>
+                </button>
+                <button class="btn-modifier" data-mod="persona">
+                  <span>🤖 Assign Expert Persona</span>
+                </button>
+                <button class="btn-modifier" data-mod="examples">
+                  <span>💡 Request Examples</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Main Submit Button -->
+            <button class="btn btn-primary btn-lg" id="actionBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span id="actionBtnText">Polish Prompt</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right Panel: Output Workspace -->
+        <section class="panel output-panel">
+          <div class="panel-header">
+            <div class="panel-title-wrapper">
+              <span class="badge secondary">Output</span>
+              <h3 id="outputPanelTitle">Workspace Output</h3>
+            </div>
+            <div class="output-actions" id="outputActions">
+              <button class="btn btn-secondary btn-sm" id="copyOutputBtn" title="Copy to Clipboard">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                Copy
+              </button>
+              <button class="btn btn-secondary btn-sm" id="favoriteOutputBtn" title="Add to Favorites">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                Favorite
+              </button>
+              <button class="btn btn-accent btn-sm" id="runInPlaygroundBtn" title="Send to Playground">
+                Playground
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-content output-container">
+            <!-- Dynamic Variables Box (Shown when placeholders detected) -->
+            <div class="variables-card hidden" id="variablesCard">
+              <div class="variables-card-header">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                <h4>Dynamic Variables Detected</h4>
+              </div>
+              <div class="variables-inputs" id="variablesInputsList">
+                <!-- Dynamically populated inputs -->
+              </div>
+            </div>
+
+            <!-- Diff Switch (Only for Improve tab) -->
+            <div class="tab-sub-nav hidden" id="diffTabs">
+              <button class="tab-sub-btn active" data-output-mode="markdown">Refined Prompt</button>
+              <button class="tab-sub-btn" data-output-mode="diff">Before vs After</button>
+            </div>
+
+            <!-- Loader -->
+            <div class="output-loader hidden" id="outputLoader">
+              <div class="spinner"></div>
+              <p>Consulting Prompt Engineer AI...</p>
+            </div>
+
+            <!-- Output Display -->
+            <div class="output-viewport" id="outputViewport">
+              <div class="empty-state" id="outputEmptyState">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#3730a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                  <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+                <p>Provide a prompt draft in the canvas, adjust parameters, and click action to generate.</p>
+              </div>
+              <div class="output-data hidden" id="outputData"></div>
+              <div class="diff-view hidden" id="diffViewport"></div>
+            </div>
+
+            <!-- Compiled Prompt Preview Panel (Shows compiled version with variables filled in) -->
+            <div class="compiled-preview hidden" id="compiledPreviewPanel">
+              <div class="preview-header">
+                <span>Compiled Prompt Preview</span>
+                <button class="btn-text btn-copy-inline" id="copyCompiledPreviewBtn">Copy Preview</button>
+              </div>
+              <pre id="compiledPreviewText"></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- History & Favorites Content Overlay (Replaces grid in History tab) -->
+      <div class="history-workspace hidden" id="historyWorkspace">
+        <div class="history-toolbar">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="historySearchInput" placeholder="Search saved prompts...">
+          </div>
+          <div class="filter-toggles">
+            <button class="btn btn-secondary active" id="btnFilterAll">All History</button>
+            <button class="btn btn-secondary" id="btnFilterFavorites">⭐ Favorites Only</button>
+            <button class="btn btn-danger btn-sm" id="btnClearHistoryBtn">Clear All</button>
+          </div>
+        </div>
+
+        <div class="history-list" id="historyListContainer">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Settings / API Configuration Modal -->
+  <div class="modal-overlay hidden" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>API Configuration</h3>
+        <button class="modal-close" id="settingsCloseBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Configure your Gemini API connection. Your credentials are saved strictly client-side in your local browser storage.</p>
+        
+        <div class="form-group">
+          <label for="apiKeyInput">Gemini API Key</label>
+          <input type="password" id="apiKeyInput" class="form-control" placeholder="AIzaSy...">
+          <small class="form-help">Don't have a key? Get one for free at <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a>.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="apiModelSelect">Default Gemini Model</label>
+          <select id="apiModelSelect" class="form-control">
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recommended - Ultra fast & low latency)</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Best for complex structures & reasoning)</option>
+          </select>
+        </div>
+
+        <div class="form-group alert-card">
+          <h5>Security Notice</h5>
+          <p>This web app calls the Gemini API directly from your browser. There is no middleman backend server, ensuring your prompts and API keys remain 100% private.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="settingsCancelBtn">Cancel</button>
+        <button class="btn btn-primary" id="settingsSaveBtn">Save Configuration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
